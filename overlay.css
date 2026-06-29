@@ -1,0 +1,136 @@
+#igr-overlay {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  pointer-events: auto;
+  user-select: none;
+  min-width: 120px;
+}
+
+#igr-progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: visible;
+  position: relative;
+}
+
+#igr-progress-bar:hover {
+  height: 6px;
+  margin-top: -1px;
+}
+
+#igr-progress-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  background: #c13584;
+  border-radius: 2px;
+  transition: width 0.25s linear;
+}
+
+#igr-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: #c13584;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(193, 53, 132, 0.6);
+}
+
+#igr-speed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#igr-rate-display {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+}
+
+#igr-seek-row {
+  display: flex;
+  gap: 6px;
+}
+
+#igr-seek-row button {
+  flex: 1;
+  font-size: 11px !important;
+  padding: 6px 4px !important;
+}
+
+#igr-overlay button {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px 11px;
+  transition: background 0.12s;
+}
+
+#igr-overlay button:hover  { background: rgba(255, 255, 255, 0.2); }
+#igr-overlay button:active { background: rgba(255, 255, 255, 0.32); }
+
+#igr-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+#igr-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.igr-hint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.igr-hint-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.igr-keys {
+  display: flex;
+  gap: 3px;
+}
+
+kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  line-height: 1.6;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IG Reels Controls</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 240px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      background: #111;
+      color: #f0f0f0;
+    }
+    h2 { font-size: 14px; font-weight: 700; margin-bottom: 14px; color: #fff; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; }
+    input[type="number"] {
+      background: #222; border: 1px solid #333; border-radius: 7px;
+      color: #fff; font-size: 13px; padding: 6px 10px; width: 100%; outline: none;
+    }
+    input[type="number"]:focus { border-color: #666; }
+    button#save {
+      width: 100%; padding: 8px; border: none; border-radius: 8px;
+      color: #fff; cursor: pointer; font-size: 13px; font-weight: 600; margin-top: 4px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+    button#save:hover { opacity: 0.85; }
+    #status { text-align: center; font-size: 11px; color: #4caf50; margin-top: 8px; height: 14px; }
+    .shortcuts { margin-top: 14px; border-top: 1px solid #222; padding-top: 12px; }
+    kbd {
+      background: #2a2a2a; border-radius: 4px; border: 1px solid #444;
+      font-family: monospace; font-size: 10px; padding: 1px 5px; color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h2>IG Reels Controls</h2>
+
+  <div class="field">
+    <label>Speed step (per keypress)</label>
+    <input type="number" id="rateStep" min="0.25" max="2" step="0.25" />
+  </div>
+
+  <div class="field">
+    <label>Seek step (seconds)</label>
+    <input type="number" id="seekStep" min="1" max="30" step="1" />
+  </div>
+
+  <button id="save">Save</button>
+  <div id="status"></div>
+
+  <div class="shortcuts">
+    <table style="width:100%;border-collapse:collapse;font-size:11px;color:#888;">
+      <tbody>
+        <tr><td style="color:#666;padding:2px 0">speed ±</td><td><kbd>s</kbd> <kbd>w</kbd></td></tr>
+        <tr><td style="color:#666;padding:2px 0">seek</td><td><kbd>a</kbd> <kbd>d</kbd></td></tr>
+        <tr><td style="color:#666;padding:2px 0">reel</td><td><kbd>q</kbd> <kbd>e</kbd></td></tr>
+        <tr><td style="color:#666;padding:2px 0">jump</td><td><kbd>0</kbd> – <kbd>9</kbd></td></tr>
+        <tr><td style="color:#666;padding:2px 0">reset</td><td><kbd>z</kbd></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
