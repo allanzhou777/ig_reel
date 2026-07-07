@@ -6,20 +6,68 @@
   z-index: 99999;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: rgba(15, 15, 15, 0.85);
+  gap: 0;
+  background: rgba(15, 15, 15, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  padding: 14px 14px 12px;
+  overflow: hidden;
   color: #fff;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   pointer-events: auto;
   user-select: none;
-  min-width: 120px;
+  min-width: 130px;
 }
 
+/* ── Titlebar (drag handle) ── */
+#igr-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px 7px 12px;
+  cursor: grab;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 8px;
+}
+
+#igr-titlebar:active { cursor: grabbing; }
+
+#igr-drag-hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+#igr-toggle {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 6px !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  padding: 2px 7px !important;
+  flex-shrink: 0;
+}
+
+#igr-toggle:hover { background: rgba(255, 255, 255, 0.18) !important; }
+
+/* ── Body (collapsible) ── */
+#igr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 12px;
+}
+
+#igr-overlay.igr-minimized #igr-body { display: none; }
+#igr-overlay.igr-minimized { min-width: 0; }
+
+/* ── Progress bar ── */
 #igr-progress-bar {
   height: 4px;
   background: rgba(255, 255, 255, 0.15);
@@ -29,10 +77,7 @@
   position: relative;
 }
 
-#igr-progress-bar:hover {
-  height: 6px;
-  margin-top: -1px;
-}
+#igr-progress-bar:hover { height: 6px; margin-top: -1px; }
 
 #igr-progress-fill {
   position: relative;
@@ -56,6 +101,7 @@
   box-shadow: 0 0 5px rgba(193, 53, 132, 0.6);
 }
 
+/* ── Speed row ── */
 #igr-speed-row {
   display: flex;
   align-items: center;
@@ -71,10 +117,8 @@
   letter-spacing: 0.4px;
 }
 
-#igr-seek-row {
-  display: flex;
-  gap: 6px;
-}
+/* ── Seek row ── */
+#igr-seek-row { display: flex; gap: 6px; }
 
 #igr-seek-row button {
   flex: 1;
@@ -82,7 +126,8 @@
   padding: 6px 4px !important;
 }
 
-#igr-overlay button {
+/* ── Shared button styles ── */
+#igr-body button {
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9px;
@@ -94,19 +139,14 @@
   transition: background 0.12s;
 }
 
-#igr-overlay button:hover  { background: rgba(255, 255, 255, 0.2); }
-#igr-overlay button:active { background: rgba(255, 255, 255, 0.32); }
+#igr-body button:hover  { background: rgba(255, 255, 255, 0.2); }
+#igr-body button:active { background: rgba(255, 255, 255, 0.32); }
 
-#igr-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.07);
-}
+/* ── Divider ── */
+#igr-divider { height: 1px; background: rgba(255, 255, 255, 0.07); }
 
-#igr-hints {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+/* ── Hints ── */
+#igr-hints { display: flex; flex-direction: column; gap: 4px; }
 
 .igr-hint-row {
   display: flex;
@@ -114,15 +154,8 @@
   align-items: center;
 }
 
-.igr-hint-label {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.38);
-}
-
-.igr-keys {
-  display: flex;
-  gap: 3px;
-}
+.igr-hint-label { font-size: 10px; color: rgba(255, 255, 255, 0.38); }
+.igr-keys { display: flex; gap: 3px; }
 
 kbd {
   background: rgba(255, 255, 255, 0.1);
