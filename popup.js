@@ -1,4 +1,4 @@
-const defaults = { rateStep: 0.5, seekStep: 5 };
+const defaults = { rateStep: 0.25, seekStep: 5 };
 
 chrome.storage.local.get(defaults, (data) => {
   document.getElementById('rateStep').value = data.rateStep;
